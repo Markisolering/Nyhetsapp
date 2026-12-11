@@ -1,0 +1,22 @@
+{
+  "name": "nyhetsradar",
+  "version": "0.1.0",
+  "description": "AI-driven nyhetsradar för en svensk nyhetsbyrå – bevakning, händelsegruppering och redaktionell nyhetsvärdering",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "demo": "DEMO_MODE=1 node --disable-warning=ExperimentalWarning src/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "eval": "node --disable-warning=ExperimentalWarning test/eval/run-eval.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "express": "^5.3.0",
+    "fast-xml-parser": "^5.12.1"
+  }
+}

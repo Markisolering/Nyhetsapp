@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nyhetsradar</title>
+<link rel="stylesheet" href="/style.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');</script>
+</head>
+<body>
+<div id="demoBanner" class="demo-banner hidden">DEMONSTRATIONSLÄGE – SIMULERADE NYHETER FRÅN FIKTIVA MEDIER. INGET AV DETTA HAR HÄNT.</div>
+<div id="aiBanner" class="ai-banner hidden">AI-lagret är inte aktiverat (ingen API-nyckel på servern). Kategorisering och värdering sker regelbaserat med lägre kvalitet.</div>
+<header class="topbar">
+  <div class="brand"><span id="liveDot" class="dot" title="Anslutning"></span>Nyhetsradar</div>
+  <nav class="nav" id="nav"></nav>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="alertsBtn" title="Varningar">🔔<span class="lbl"> Varningar</span><span class="badge hidden" id="alertsBadge">0</span></button>
+  <button class="iconbtn" data-page="analys" title="Analys av missade nyheter">📊<span class="lbl"> Analys</span></button>
+  <button class="iconbtn" data-page="kallor" title="Källhantering">🗂<span class="lbl"> Källor</span></button>
+  <button class="iconbtn" data-page="installningar" title="Viktning och varningströsklar">⚙<span class="lbl"> Inställningar</span></button>
+  <button class="iconbtn" data-page="admin" title="Drift, AI-användning och kostnad">🖥<span class="lbl"> Drift</span></button>
+  <button class="iconbtn" id="themeBtn" title="Växla ljust/mörkt läge">◐</button>
+</header>
+<div id="app"></div>
+<div id="alertsPop" class="alerts-pop hidden"></div>
+<div class="toasts" id="toasts"></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

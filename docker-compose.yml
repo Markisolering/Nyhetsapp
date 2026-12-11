@@ -1,0 +1,9 @@
+services:
+  nyhetsradar:
+    build: .
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    env_file: .env
+    volumes: ["nyhetsradar-data:/data"]
+volumes:
+  nyhetsradar-data:

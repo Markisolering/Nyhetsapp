@@ -1,0 +1,17 @@
+# systemd-enhet för drift dygnet runt utan Docker. Kopiera till /etc/systemd/system/ och justera sökvägar.
+[Unit]
+Description=Nyhetsradar – kontinuerlig nyhetsbevakning
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nyhetsradar
+WorkingDirectory=/opt/nyhetsradar
+EnvironmentFile=/opt/nyhetsradar/.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning src/index.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
